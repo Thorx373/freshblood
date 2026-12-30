@@ -72,7 +72,7 @@ Freshblood reads `toolchain: "0.0.25"` from `workspace.blood` or `package.blood`
 
 Outputs: `result` (`fresh`, `safe`, `broke`, `already-broken`, `skipped`), `from`, `to` and `pull-request`.
 
-GitHub doesn't start your other workflows for a pull request made with the workflow's own token. Freshblood has run your tests already, but if you want your other checks too, pass a GitHub App token or a personal access token as `token`.
+Your other workflows don't start by themselves on a pull request made with the workflow's own token: they wait for your approval. Freshblood has run your tests already. If you want your other checks to start by themselves too, pass a GitHub App token or a personal access token as `token`.
 
 ## Try it on your computer
 
