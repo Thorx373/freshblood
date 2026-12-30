@@ -1,0 +1,22 @@
+# Opens a real pull request that updates the sample project in test/real. Started by hand, to see the action at work.
+# That pull request is only for looking at: the tests need the sample to stay on the old version, so don't merge it.
+name: Try Freshblood
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: freshblood
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./
+        with:
+          directory: test/real
