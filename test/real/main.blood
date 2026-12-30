@@ -1,0 +1,10 @@
+namespace sample
+
+/// Uses a name that was changed in Blood 0.0.26, so an update has something to fix.
+pub fn advise(x: std.sys.FileAdvice) -> std.sys.FileAdvice { x }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("fresh\n")?
+}
+
+test "adds" { assert 1u64 + 1 == 2 }

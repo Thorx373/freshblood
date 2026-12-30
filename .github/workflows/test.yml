@@ -1,0 +1,43 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: node --test test/versions.test.mjs test/flow.test.mjs
+
+  # The action itself, updating a real project with real Blood. It only writes the report.
+  real:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: update
+        uses: ./
+        with:
+          directory: test/real
+          version: 0.0.28
+          dry-run: true
+      - env:
+          RESULT: ${{ steps.update.outputs.result }}
+        run: |
+          test "$RESULT" = safe
+          grep -q 'std.sys.AccessAdvice' test/real/main.blood
+          grep -q 'toolchain: "0.0.28"' test/real/package.blood

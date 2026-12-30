@@ -1,0 +1,40 @@
+name: Freshblood
+description: Keeps your Blood project up to date. Updates the code, runs the tests and opens a pull request that says if it's safe.
+author: Thorx373
+branding:
+  icon: droplet
+  color: red
+inputs:
+  token:
+    description: Token used to open the pull request. The default needs contents and pull-requests write permission.
+    default: ${{ github.token }}
+  directory:
+    description: Folder with the workspace.blood or package.blood to update.
+    default: "."
+  version:
+    description: Blood version to update to, such as 0.0.28, or latest.
+    default: latest
+  minimum-age-hours:
+    description: Wait until a release is this many hours old. Blood sometimes ships a fix hours after a release.
+    default: "0"
+  test:
+    description: Set to false to only run blood check, not blood test.
+    default: "true"
+  branch:
+    description: Branch the pull request is made from.
+    default: freshblood/update
+  dry-run:
+    description: Set to true to only write the report, without a branch or pull request.
+    default: "false"
+outputs:
+  result:
+    description: "fresh (nothing to do), safe, broke, already-broken, or skipped"
+  from:
+    description: Blood version the project was on. Empty if it didn't say.
+  to:
+    description: Blood version it was updated to.
+  pull-request:
+    description: Address of the pull request, if there is one.
+runs:
+  using: node24
+  main: src/action.mjs
